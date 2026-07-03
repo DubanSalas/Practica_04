@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: duban-salas-alquiler-deployment
+  namespace: duban-salas-alquiler-namespace
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: duban-salas-alquiler-app
+  template:
+    metadata:
+      labels:
+        app: duban-salas-alquiler-app
+    spec:
+      containers:
+      - name: duban-salas-alquiler-container
+        image: salasnapandubanalexander/ms-alquiler:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8084
+        env:
+        - name: PORT
+          value: "8084"
+        - name: DB_URL
+          value: "r2dbc:postgresql://ep-old-brook-ahy7j27u-pooler.c-3.us-east-1.aws.neon.tech/neondb"
+        - name: DB_USER
+          value: "neondb_owner"
+        - name: DB_PASS
+          value: "npg_txX43wpkKcqg"
+        - name: MS_CLIENTE_URL
+          value: "http://duban-salas-cliente-service.duban-salas-cliente-namespace.svc.cluster.local"
